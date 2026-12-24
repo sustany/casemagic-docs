@@ -1,13 +1,22 @@
-# CaseMagic MCP server
+# CaseMagic · Follow a federal court docket
 
-[![CaseMagic MCP connector](https://glama.ai/mcp/connectors/io.github.sustany/casemagic/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.sustany/casemagic)
-[![Listed on Smithery](https://img.shields.io/badge/Smithery-listed-orange)](https://smithery.ai/server/chris-xz71/casemagic)
+A new filing can change the record. A second copy of an old filing should not look like news. CaseMagic checks U.S. federal district court dockets on a schedule and keeps a saved case record called a **Case Passport**.
 
-**Watch US federal court cases for new filings and keep a Case Passport any AI assistant can load.**
+[Compare two fictional snapshots](REVIEW-EXAMPLE.md) · [Connect an assistant](#add-it-to-your-client) · [Explore the tools](#tools)
 
-CaseMagic is a hosted [Model Context Protocol](https://modelcontextprotocol.io) server. It re-reads a federal court docket on a schedule, tells you when anything new is filed, and keeps a persistent record of the case, called the Case Passport. That record is the same in ChatGPT, Claude, Gemini, Grok, Perplexity or any other MCP client.
+## Choose a starting point
 
-This repository holds documentation only. The server is hosted; there is nothing to install or run.
+| Goal | First step | What to check |
+| --- | --- | --- |
+| Look up a case once | Use `find_federal_case` with a public case number and court. | Match the court and number before relying on the result. |
+| See what changed | Compare `get_recent_case_activity` with the earlier record. | Identify the entry, source and time of the last check. |
+| Follow a case | Sign in, save the case and choose `watch_case`. | Confirm which case is being watched and how to stop. |
+
+A quiet interval means the check found no new entries through the stated time. A failed refresh leaves the interval unknown. Check the original court record before relying on a deadline.
+
+This repository documents a hosted service. It contains no court database or server implementation.
+
+## Connection details
 
 | | |
 |---|---|
@@ -65,7 +74,7 @@ Reading a federal docket (free, no account, no token):
 | `get_case_documents` | Entries that have a document available, with a link where one is free. |
 | `get_case_deadlines` | Dates the docket states, plus post-judgment and appeal deadlines from the federal rules. |
 
-Try it without signing in: *"Check federal case 1:23-cv-11195 in the Southern District of New York."*
+For a no-account walkthrough, start with the [fictional record](REVIEW-EXAMPLE.md).
 
 ## Scope and limits
 
