@@ -4,6 +4,14 @@ A new filing can change the record. A second copy of an old filing should not lo
 
 [Compare two fictional snapshots](REVIEW-EXAMPLE.md) · [Connect an assistant](#add-it-to-your-client) · [Explore the tools](#tools)
 
+## Which docket entry is actually new?
+
+`python3 review/example.py`
+
+Reordering produces no alert. Entry 12 is new once. An outage preserves the last successful check, and a later text change is a correction.
+
+[Reproduce the checks](review/RESULTS.md) · [GitHub runs](https://github.com/sustany/casemagic-docs/actions)
+
 ## Choose a starting point
 
 | Goal | First step | What to check |
